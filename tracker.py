@@ -649,7 +649,7 @@ def render_html(opps: list[Opportunity]) -> str:
 def send_email(html: str, md: str, count: int) -> None:
     """Send the digest via SMTP. Silently skips if credentials are not configured."""
     host = os.environ.get("SMTP_HOST", "smtp.gmail.com")
-    port = int(os.environ.get("SMTP_PORT", "587"))
+    port = int(os.environ.get("SMTP_PORT") or "587")
     user = os.environ.get("SMTP_USER", "")
     password = os.environ.get("SMTP_PASS", "")
     to = os.environ.get("EMAIL_TO", "")
