@@ -249,8 +249,12 @@ FTS_OCID_PREFIX = "ocds-h6vhtk-"
 FTS_NOTICE_BASE = "https://www.find-tender.service.gov.uk/Notice/"
 
 
-def _fts_notice_url(ocid: str) -> str:
-    return FTS_NOTICE_BASE + ocid.removeprefix(FTS_OCID_PREFIX)
+def _fts_notice_url(release: dict) -> str:
+    # Use the release `id` field (e.g. "109735-2026") which is the actual
+    # notice reference on the FTS website. Fall back to the OCID suffix only
+    # if `id` is absent.
+    notice_id = release.get("id") or release.get("ocid", "").removeprefix(FTS_OCID_PREFIX)
+    return FTS_NOTICE_BASE + notice_id
 
 
 _FTS_WANTED_TAGS = {"tender", "tenderUpdate", "planning", "planningUpdate"}
@@ -286,7 +290,7 @@ def _parse_fts_release(release: dict) -> Optional[Opportunity]:
 
     return Opportunity(
         title=title,
-        url=_fts_notice_url(release.get("ocid", "")),
+        url=_fts_notice_url(release),
         buyer=buyer,
         deadline=deadline,
         description=description[:300],
