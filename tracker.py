@@ -602,18 +602,18 @@ def render_html(opps: list[Opportunity]) -> str:
             title_html = esc(opp.title)
             desc_html = esc(opp.description.replace("\n", " ").strip())
             items.append(f"""
-      <li style="margin-bottom:1.5em;">
-        <a href="{esc(opp.url)}" style="font-size:1.05em;font-weight:bold;">{title_html}</a><br>
-        <span style="color:#555;">Buyer:</span> {buyer_html} &nbsp;|&nbsp;
-        <span style="color:#555;">Deadline:</span> {deadline_html}<br>
-        <span style="color:#333;font-size:0.95em;">{desc_html}</span>
+      <li style="margin-bottom:0;padding:16px 0;border-bottom:1px solid #d9d9d9;">
+        <a href="{esc(opp.url)}" style="color:#1d70b8;font-weight:700;text-decoration:underline;">{title_html}</a><br>
+        <span style="font-weight:400;">{buyer_html} &nbsp;&middot;&nbsp; {deadline_html}</span><br>
+        <br>
+        <span style="font-weight:400;font-size:14px;line-height:180%;display:block;">{desc_html}</span>
       </li>""")
 
         items_html = "\n".join(items)
         sections.append(f"""
-  <section style="margin-bottom:2em;">
-    <h2 style="border-bottom:2px solid #1d70b8;color:#1d70b8;">{esc(label)}</h2>
-    <ul style="list-style:none;padding:0;">
+  <section style="margin-bottom:32px;">
+    <h2 style="font-size:12px;font-weight:700;border-bottom:1px solid #000;padding-bottom:4px;margin-bottom:16px;">{esc(label)}</h2>
+    <ul style="list-style:none;padding:0;margin:0;">
       {items_html}
     </ul>
   </section>""")
@@ -626,20 +626,41 @@ def render_html(opps: list[Opportunity]) -> str:
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Tender digest — {count} active opportunities ({esc(run_date)})</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
   <style>
-    body {{ font-family: sans-serif; max-width: 800px; margin: 2em auto; color: #0b0c0c; }}
-    h1 {{ color: #0b0c0c; }}
-    a {{ color: #1d70b8; }}
+    body {{
+      font-family: Inter, sans-serif;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 150%;
+      color: #000;
+      max-width: 600px;
+      margin: 32px auto;
+      padding: 0 16px;
+    }}
+    h1 {{
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 150%;
+      margin-bottom: 32px;
+    }}
+    a {{
+      color: #1d70b8;
+      font-weight: 700;
+      text-decoration: underline;
+    }}
+    a:hover {{ opacity: 0.7; }}
+    p, li {{ font-size: 12px; line-height: 150%; }}
   </style>
 </head>
 <body>
   <h1>Tender digest &mdash; {count} active opportunities ({esc(run_date)})</h1>
   {sections_html}
-  <hr>
-  <p style="font-size:0.85em;color:#666;">
+  <hr style="border:none;border-top:1px solid #000;margin:32px 0 16px;">
+  <p style="color:#666;">
     Generated {esc(datetime.now(tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))} &middot;
-    Sources: <a href="https://www.find-tender.service.gov.uk">Find a Tender</a>,
-    <a href="https://www.contractsfinder.service.gov.uk">Contracts Finder</a>
+    <a href="https://www.find-tender.service.gov.uk" style="color:#666;">Find a Tender</a>,
+    <a href="https://www.contractsfinder.service.gov.uk" style="color:#666;">Contracts Finder</a>
   </p>
 </body>
 </html>
